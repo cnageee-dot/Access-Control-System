@@ -10,15 +10,17 @@ namespace CSharpCourse
             bool isAuthenticated;
             bool has2FA;
             int accessLevel;
-            bool acessGranted;
+            bool accessGranted;
+            
+
             System.Console.WriteLine("+=+=+= ACCESS CONTROL SYSTEM +=+=+=+\n ");
             System.Console.WriteLine("Введите имя пользователя: ");
             username = Console.ReadLine() ?? "";
             System.Console.WriteLine("Введите свою роль: ");
             role = Console.ReadLine() ?? "";
-            System.Console.WriteLine("Пройдена ли авторизация? (true/false) ");
+            System.Console.WriteLine("Пройдена ли аутентификация? (true/false) ");
             isAuthenticated = Convert.ToBoolean(Console.ReadLine());
-            System.Console.WriteLine("Имеется ли 2FA аутефикация? (true/false) ");
+            System.Console.WriteLine("Пройдена ли 2FA аутентификация? (true/false) ");
             has2FA = Convert.ToBoolean(Console.ReadLine());
 
 
@@ -47,23 +49,23 @@ namespace CSharpCourse
 
             if (accessLevel == -1)
             {
-                acessGranted = false;
+                accessGranted = false;
             }
             else if (!isAuthenticated)
             {
-                acessGranted = false;
+                accessGranted = false;
             }
             else if (role == "admin" && !has2FA)
             {
-                acessGranted = false;
+                accessGranted = false;
             }
             else
             {
-                acessGranted = true;
+                accessGranted = true;
             }
 
         
-            if (acessGranted)
+            if (accessGranted)
             {
                 System.Console.WriteLine("+=+=+= ACCESS GRANTED +=+=+=+=\n +=+= WELCOME +=+=+=+=+");
             }
